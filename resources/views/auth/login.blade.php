@@ -9,7 +9,8 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Barlow', sans-serif;
-            background: #F0F0F0;
+            background: #0b0b0b;
+            color: #E6E6E6;
             min-height: 100vh;
             display: flex; align-items: center; justify-content: center;
         }
@@ -32,7 +33,9 @@
         }
         .left .tagline { font-size: 13px; color: rgba(255,255,255,0.75); margin-top: 8px; }
         .right {
-            background: white; flex: 1;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            flex: 1;
             display: flex; flex-direction: column;
             align-items: center; justify-content: center;
             padding: 48px 40px;
@@ -45,13 +48,15 @@
             letter-spacing: 3px; margin-bottom: 32px;
         }
         .form-group { width: 100%; margin-bottom: 18px; }
-        .form-label { display: block; font-size: 13px; font-weight: 600; color: #555; margin-bottom: 6px; }
+        .form-label { display: block; font-size: 13px; font-weight: 600; color: #A3A3A3; margin-bottom: 6px; }
         .form-control {
             width: 100%; padding: 12px 14px; border-radius: 8px;
-            border: 1.5px solid #e0e0e0; font-family: 'Barlow', sans-serif;
-            font-size: 14px; color: #333; transition: border .15s;
+            border: 1.5px solid rgba(255,255,255,0.12);
+            background: rgba(255,255,255,0.03);
+            font-family: 'Barlow', sans-serif;
+            font-size: 14px; color: #E6E6E6; transition: border .15s;
         }
-        .form-control:focus { outline: none; border-color: #CB102E; }
+        .form-control:focus { outline: none; border-color: #CB102E; background: rgba(255,255,255,0.04); }
         .form-control.is-invalid { border-color: #CB102E; }
         .error-msg { color: #CB102E; font-size: 12px; margin-top: 4px; }
         .btn-red {
@@ -62,9 +67,9 @@
             cursor: pointer; transition: background .15s; margin-top: 8px;
         }
         .btn-red:hover { background: #8B0000; }
-        .forgot { text-align: center; margin-top: 14px; font-size: 13px; color: #888; }
+        .forgot { text-align: center; margin-top: 14px; font-size: 13px; color: #A3A3A3; }
         .forgot a { color: #CB102E; text-decoration: none; font-weight: 600; }
-        .footer-link { text-align: center; margin-top: 24px; font-size: 13px; color: #888; }
+        .footer-link { text-align: center; margin-top: 24px; font-size: 13px; color: #A3A3A3; }
         .footer-link a { color: #CB102E; font-weight: 600; text-decoration: none; }
         @media (max-width: 600px) {
             .split { flex-direction: column; margin: 16px; }

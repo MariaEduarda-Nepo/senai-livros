@@ -1,3 +1,4 @@
+
 @extends('layouts.app')
 
 @section('title', 'Home · SENAI')
@@ -26,16 +27,20 @@
         max-width: 500px;
     }
     .quick-card {
-        background: white; border-radius: 14px;
-        padding: 28px 20px; text-align: center;
-        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-        text-decoration: none; color: #333;
+        background: rgba(255,255,255,0.03);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 14px;
+        padding: 28px 20px;
+        text-align: center;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+        text-decoration: none;
+        color: #E6E6E6;
         transition: transform .15s, box-shadow .15s;
         display: flex; flex-direction: column; align-items: center; gap: 10px;
     }
     .quick-card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(0,0,0,0.13); }
     .quick-card.red  { background: #CB102E; color: white; }
-    .quick-card.dark { background: #1a1a1a; color: white; }
+    .quick-card.dark { background: #0b0b0b; color: white; }
     .quick-card .qicon { font-size: 36px; }
     .quick-card .qlabel {
         font-family: 'Barlow Condensed', sans-serif;
@@ -52,21 +57,34 @@
 </div>
 
 <div class="quick-grid">
+
+    {{-- Estoque → somente ADMIN --}}
+    @if(auth()->user()->isAdmin())
     <a href="{{ route('livros.index') }}" class="quick-card red">
-        <span class="qicon">📦</span>
+        <span class="qicon">▦</span>
         <span class="qlabel">Estoque</span>
     </a>
+    @endif
+
+    {{-- Novo Livro → somente ADMIN --}}
+    @if(auth()->user()->isAdmin())
     <a href="{{ route('livros.create') }}" class="quick-card">
-        <span class="qicon">➕</span>
+        <span class="qicon">＋</span>
         <span class="qlabel">Novo Livro</span>
     </a>
+    @endif
+
+    {{-- Relatório → todos --}}
     <a href="{{ route('relatorio') }}" class="quick-card">
-        <span class="qicon">📊</span>
+        <span class="qicon">⎙</span>
         <span class="qlabel">Relatório</span>
     </a>
+
+    {{-- Perfil → todos --}}
     <a href="{{ route('perfil') }}" class="quick-card dark">
-        <span class="qicon">👤</span>
+        <span class="qicon">⦿</span>
         <span class="qlabel">Perfil</span>
     </a>
+
 </div>
 @endsection

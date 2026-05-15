@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -7,16 +8,16 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
     <style>
-        :root {
+:root {
             --red:      #CB102E;
             --red-dark: #8B0000;
-            --dark:     #1a1a1a;
-            --gray:     #333333;
-            --mid:      #888888;
-            --light:    #F0F0F0;
+            --dark:     #0b0b0b;
+            --gray:     #E6E6E6;
+            --mid:      #A3A3A3;
+            --light:    #0a0a0a;
             --white:    #FFFFFF;
             --radius:   12px;
-            --shadow:   0 4px 24px rgba(0,0,0,0.10);
+            --shadow:   0 4px 24px rgba(0,0,0,0.35);
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
@@ -25,6 +26,8 @@
             color: var(--gray);
             min-height: 100vh;
         }
+
+        a { color: inherit; }
 
         /* ── SIDEBAR ── */
         .sidebar {
@@ -96,31 +99,39 @@
             min-height: 100vh;
             display: flex; flex-direction: column;
         }
-        .topbar {
-            background: white; padding: 16px 32px;
+.topbar {
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(6px);
+            padding: 16px 32px;
             display: flex; align-items: center; justify-content: space-between;
-            border-bottom: 1px solid #e5e5e5;
-            box-shadow: 0 1px 8px rgba(0,0,0,0.04);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 1px 8px rgba(0,0,0,0.25);
+            /* Padrão visual do Home */
+            color: var(--gray);
         }
         .topbar h1 {
             font-family: 'Barlow Condensed', sans-serif;
             font-size: 22px; font-weight: 800;
-            letter-spacing: .5px; color: var(--dark);
+            letter-spacing: .5px;
+            color: var(--gray); /* garante que emoji/texto herdem a cor correta */
         }
         .topbar h1 span { color: var(--red); }
         .content { padding: 32px; flex: 1; }
 
         /* ── CARDS ── */
-        .card {
-            background: white; border-radius: var(--radius);
-            box-shadow: var(--shadow); padding: 24px;
+.card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 24px;
             margin-bottom: 24px;
         }
         .card-title {
             font-family: 'Barlow Condensed', sans-serif;
             font-size: 18px; font-weight: 800;
             letter-spacing: .5px; margin-bottom: 16px;
-            color: var(--dark);
+            color: var(--gray);
         }
 
         /* ── BUTTONS ── */
@@ -136,8 +147,8 @@
         .btn-red:hover { background: var(--red-dark); color: white; }
         .btn-outline { background: transparent; border: 2px solid var(--red); color: var(--red); }
         .btn-outline:hover { background: var(--red); color: white; }
-        .btn-gray { background: var(--light); color: var(--gray); }
-        .btn-gray:hover { background: #e0e0e0; }
+        .btn-gray { background: rgba(255,255,255,0.05); color: var(--gray); border: 1px solid rgba(255,255,255,0.12); }
+        .btn-gray:hover { background: rgba(255,255,255,0.10); }
         .btn-green { background: #2E7D32; color: white; }
         .btn-green:hover { background: #1B5E20; }
         .btn-sm { padding: 7px 14px; font-size: 12px; }
@@ -151,24 +162,25 @@
         }
         .form-control {
             width: 100%; padding: 11px 14px; border-radius: 8px;
-            border: 1.5px solid #e0e0e0; background: white;
+            border: 1.5px solid rgba(255,255,255,0.12);
+            background: rgba(255,255,255,0.03);
             font-family: 'Barlow', sans-serif; font-size: 14px;
             color: var(--gray); transition: border .15s;
         }
-        .form-control:focus { outline: none; border-color: var(--red); }
+        .form-control:focus { outline: none; border-color: var(--red); background: rgba(255,255,255,0.04); }
         .form-control.is-invalid { border-color: var(--red); }
         .invalid-feedback { color: var(--red); font-size: 12px; margin-top: 4px; }
 
         /* ── TABLE ── */
         .table { width: 100%; border-collapse: collapse; }
-        .table th {
+.table th {
             padding: 10px 16px; text-align: left;
             font-size: 11px; font-weight: 700;
             text-transform: uppercase; letter-spacing: 1px;
-            color: var(--mid); border-bottom: 2px solid var(--light);
+            color: var(--mid); border-bottom: 2px solid rgba(255,255,255,0.06);
         }
-        .table td { padding: 14px 16px; border-bottom: 1px solid #f0f0f0; font-size: 14px; }
-        .table tr:hover td { background: #fafafa; }
+        .table td { padding: 14px 16px; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 14px; }
+        .table tr:hover td { background: rgba(255,255,255,0.03); }
 
         /* ── BADGES ── */
         .badge {
@@ -177,7 +189,7 @@
         }
         .badge-red   { background: rgba(203,16,46,.1); color: var(--red); }
         .badge-green { background: rgba(46,125,50,.1); color: #2E7D32; }
-        .badge-gray  { background: var(--light); color: var(--mid); }
+        .badge-gray  { background: rgba(255,255,255,0.05); color: var(--mid); border: 1px solid rgba(255,255,255,0.08); }
         .badge-orange{ background: rgba(230,81,0,.1); color: #E65100; }
 
         /* ── ALERTS ── */
@@ -185,8 +197,8 @@
             padding: 12px 18px; border-radius: 8px;
             font-size: 14px; margin-bottom: 20px;
         }
-        .alert-success { background: rgba(46,125,50,.1); color: #2E7D32; border-left: 4px solid #2E7D32; }
-        .alert-error   { background: rgba(203,16,46,.1); color: var(--red); border-left: 4px solid var(--red); }
+        .alert-success { background: rgba(46,125,50,.12); color: #7CFF8D; border-left: 4px solid #2E7D32; }
+        .alert-error   { background: rgba(203,16,46,.12); color: #FF7D7D; border-left: 4px solid var(--red); }
 
         /* ── BOOK CHIP ── */
         .book-chip {
@@ -199,13 +211,15 @@
         /* ── STAT CARD ── */
         .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin-bottom: 24px; }
         .stat-card {
-            background: white; border-radius: var(--radius);
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: var(--radius);
             padding: 20px 24px; box-shadow: var(--shadow);
         }
-        .stat-card .val {
+.stat-card .val {
             font-family: 'Barlow Condensed', sans-serif;
             font-size: 42px; font-weight: 900; line-height: 1;
-            color: var(--dark);
+            color: var(--gray);
         }
         .stat-card .lbl { font-size: 12px; color: var(--mid); margin-top: 4px; }
         .stat-card.red-accent { border-top: 4px solid var(--red); }
@@ -241,17 +255,45 @@
         </div>
     </div>
     <nav class="sidebar-nav">
-        <a href="{{ route('home') }}"         class="nav-link {{ request()->routeIs('home')         ? 'active' : '' }}"><span class="icon">🏠</span><span>Home</span></a>
-        <a href="{{ route('livros.index') }}"  class="nav-link {{ request()->routeIs('livros.*')     ? 'active' : '' }}"><span class="icon">📚</span><span>Estoque</span></a>
-        <a href="{{ route('livros.create') }}" class="nav-link {{ request()->routeIs('livros.create') ? 'active' : '' }}"><span class="icon">➕</span><span>Novo Livro</span></a>
-        <a href="{{ route('relatorio') }}"     class="nav-link {{ request()->routeIs('relatorio')    ? 'active' : '' }}"><span class="icon">📊</span><span>Relatório</span></a>
-        <a href="{{ route('perfil') }}"        class="nav-link {{ request()->routeIs('perfil')       ? 'active' : '' }}"><span class="icon">👤</span><span>Perfil</span></a>
+        {{-- Home → todos --}}
+        <a href="{{ route('home') }}"
+           class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}">
+            <span class="icon">⌂</span><span>Home</span>
+        </a>
+
+        {{-- Estoque → somente ADMIN --}}
+        @if(auth()->user()->isAdmin())
+        <a href="{{ route('livros.index') }}"
+           class="nav-link {{ request()->routeIs('livros.*') ? 'active' : '' }}">
+            <span class="icon">▦</span><span>Estoque</span>
+        </a>
+        @endif
+
+        {{-- Novo Livro → somente ADMIN --}}
+        @if(auth()->user()->isAdmin())
+        <a href="{{ route('livros.create') }}"
+           class="nav-link {{ request()->routeIs('livros.create') ? 'active' : '' }}">
+            <span class="icon">＋</span><span>Novo Livro</span>
+        </a>
+        @endif
+
+        {{-- Relatório → todos --}}
+        <a href="{{ route('relatorio') }}"
+           class="nav-link {{ request()->routeIs('relatorio') ? 'active' : '' }}">
+            <span class="icon">⎙</span><span>Relatório</span>
+        </a>
+
+        {{-- Perfil → todos --}}
+        <a href="{{ route('perfil') }}"
+           class="nav-link {{ request()->routeIs('perfil') ? 'active' : '' }}">
+            <span class="icon">⦿</span><span>Perfil</span>
+        </a>
     </nav>
     <div class="sidebar-bottom">
         <form method="POST" action="{{ route('logout') }}">
             @csrf
             <button type="submit" class="btn-logout">
-                <span>⬅ Sair</span>
+                <span>Sair</span>
             </button>
         </form>
     </div>
@@ -259,15 +301,15 @@
 
 <main class="main">
     <div class="topbar">
-        <h1>@yield('page-title', '<span>SENAI</span> · Gerenciador de Livros')</h1>
+        <h1 style="color:var(--gray);">@yield('page-title', '<span>SENAI</span> · Gerenciador de Livros')</h1>
         <div>@yield('topbar-actions')</div>
     </div>
     <div class="content">
         @if(session('sucesso'))
-            <div class="alert alert-success">✅ {{ session('sucesso') }}</div>
+            <div class="alert alert-success">Sucesso: {{ session('sucesso') }}</div>
         @endif
         @if($errors->any())
-            <div class="alert alert-error">⚠ {{ $errors->first() }}</div>
+            <div class="alert alert-error">Atenção: {{ $errors->first() }}</div>
         @endif
         @yield('content')
     </div>

@@ -51,7 +51,12 @@ class LivroController extends Controller
             'cor'            => 'nullable|string|max:7',
             'quantidade'     => 'required|integer|min:0',
             'estoque_minimo' => 'required|integer|min:0',
+            'imagem'         => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
+
+        if ($request->hasFile('imagem')) {
+            $dados['imagem'] = $request->file('imagem')->store('livros', 'public');
+        }
 
         Livro::create($dados);
         return redirect()->route('livros.index')->with('sucesso', 'Livro cadastrado com sucesso!');
@@ -82,7 +87,15 @@ class LivroController extends Controller
             'localizacao'    => 'nullable|string|max:100',
             'cor'            => 'nullable|string|max:7',
             'estoque_minimo' => 'required|integer|min:0',
+            'imagem'         => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
+
+        if ($request->hasFile('imagem')) {
+            if ($livro->imagem) {
+                \Storage::disk('public')->delete($livro->imagem);
+            }
+            $dados['imagem'] = $request->file('imagem')->store('livros', 'public');
+        }
 
         $livro->update($dados);
         return redirect()->route('livros.show', $livro)->with('sucesso', 'Livro atualizado!');
@@ -90,6 +103,10 @@ class LivroController extends Controller
 
     public function destroy(Livro $livro)
     {
+        if ($livro->imagem) {
+            \Storage::disk('public')->delete($livro->imagem);
+        }
+
         $livro->update(['ativo' => false]);
         return redirect()->route('livros.index')->with('sucesso', 'Livro removido do estoque.');
     }
@@ -124,13 +141,8 @@ class LivroController extends Controller
 
         $livro->decrement('quantidade', $request->quantidade);
 
-       // Na função entrada()
-/** @var \App\Models\User $user */
-$user = $request->user(); // ← troca aqui
-
-// Na função saida()
-/** @var \App\Models\User $user */
-$user = $request->user(); // ← troca aqui
+        /** @var User $user */
+        $user = $request->user();
 
         Movimentacao::create([
             'livro_id'   => $livro->id,

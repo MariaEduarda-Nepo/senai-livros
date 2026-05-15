@@ -1,10 +1,10 @@
 @extends('layouts.app')
 
 @section('title', $livro->titulo . ' · SENAI')
-@section('page-title') 📖 Detalhes do Livro @endsection
+@section('page-title') Detalhes do Livro @endsection
 
 @section('topbar-actions')
-    <a href="{{ route('livros.index') }}" class="btn btn-gray">← Voltar</a>
+    <a href="{{ route('livros.index') }}" class="btn btn-gray">Voltar</a>
 @endsection
 
 @section('content')
@@ -16,8 +16,15 @@
             <div style="display:flex;gap:20px;align-items:flex-start;margin-bottom:24px;">
                 <div style="width:60px;height:90px;border-radius:6px;background:{{ $livro->cor ?? '#CB102E' }};
                             flex-shrink:0;display:flex;align-items:center;justify-content:center;
-                            font-size:28px;box-shadow:4px 4px 12px rgba(0,0,0,0.15);">📖</div>
+                            font-size:28px;box-shadow:4px 4px 12px rgba(0,0,0,0.15);">
+                    @if($livro->imagem)
+                        <img src="{{ asset('storage/' . $livro->imagem) }}" style="height:60px;border-radius:6px;">
+                    @else
+                        (sem imagem)
+                    @endif
+                </div>
                 <div>
+
                     <h2 style="font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:900;
                                color:#1a1a1a;margin-bottom:6px;">{{ $livro->titulo }}</h2>
                     @if($livro->autor)
@@ -52,7 +59,7 @@
                 @if($livro->estoqueEstaAbaixo())
                     <div style="margin-top:8px;font-size:12px;background:rgba(255,255,255,.2);
                                 border-radius:6px;padding:4px 10px;display:inline-block;">
-                        ⚠ Estoque abaixo do mínimo ({{ $livro->estoque_minimo }})
+                        Atenção: estoque abaixo do mínimo ({{ $livro->estoque_minimo }})
                     </div>
                 @endif
             </div>
@@ -70,7 +77,7 @@
                         <input type="number" name="quantidade" min="1" class="form-control" placeholder="Ex: 5">
                     </div>
                     <input type="text" name="observacao" class="form-control" placeholder="Observação" style="margin-bottom:10px;">
-                    <button type="submit" class="btn btn-green" style="width:100%;">+ Entrada</button>
+                    <button type="submit" class="btn btn-green" style="width:100%;">Entrada</button>
                 </form>
                 <form method="POST" action="{{ route('livros.saida', $livro) }}">
                     @csrf
@@ -79,7 +86,7 @@
                         <input type="number" name="quantidade" min="1" class="form-control" placeholder="Ex: 2">
                     </div>
                     <input type="text" name="observacao" class="form-control" placeholder="Observação" style="margin-bottom:10px;">
-                    <button type="submit" class="btn btn-red" style="width:100%;">- Saída</button>
+                    <button type="submit" class="btn btn-red" style="width:100%;">Saída</button>
                 </form>
             </div>
         </div>
@@ -91,17 +98,17 @@
         @if(auth()->user()->isAdmin())
         <div class="card" style="margin-bottom:16px;">
             <div style="display:flex;gap:10px;">
-                <a href="{{ route('livros.edit', $livro) }}" class="btn btn-outline" style="flex:1;justify-content:center;">✏ Editar</a>
+                <a href="{{ route('livros.edit', $livro) }}" class="btn btn-outline" style="flex:1;justify-content:center;">Editar</a>
                 <form method="POST" action="{{ route('livros.destroy', $livro) }}" onsubmit="return confirm('Remover este livro do estoque?')">
                     @csrf @method('DELETE')
-                    <button type="submit" class="btn btn-gray">🗑 Remover</button>
+                    <button type="submit" class="btn btn-gray">Remover</button>
                 </form>
             </div>
         </div>
         @endif
 
         <div class="card">
-            <div class="card-title">Últimas Movimentações</div>
+                <div class="card-title">Últimas Movimentações</div>
             @if($movimentacoes->isEmpty())
                 <p style="color:#888;font-size:14px;">Nenhuma movimentação registrada.</p>
             @else
@@ -110,7 +117,7 @@
                             padding:10px 0;border-bottom:1px solid #f0f0f0;">
                     <div>
                         <div style="font-size:13px;font-weight:600;color:#333;">
-                            {{ $mov->tipo === 'entrada' ? '⬆ Entrada' : '⬇ Saída' }}
+                            {{ $mov->tipo === 'entrada' ? 'Entrada' : 'Saída' }}
                             · <span style="color:{{ $mov->tipo === 'entrada' ? '#2E7D32' : '#CB102E' }}">
                                 {{ $mov->quantidade }} un.
                             </span>
@@ -129,3 +136,4 @@
     </div>
 </div>
 @endsection
+

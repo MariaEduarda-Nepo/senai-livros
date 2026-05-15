@@ -33,7 +33,25 @@ class LivroController extends Controller
 
     public function create()
     {
-        $cursos = ['Eletrotécnica', 'Mecânica', 'TI', 'Seg. Trabalho', 'Administração', 'Logística', 'Outro'];
+        // Carrega cursos existentes para aparecer no select
+        $cursos = \App\Models\Curso::query()
+            ->where('ativo', true)
+            ->whereNotNull('nome')
+            ->where('nome', '!=', '')
+            ->distinct()
+            ->pluck('nome')
+            ->sort()
+            ->values();
+
+        // garante que os cursos “padrão” sempre apareçam junto com os novos
+        $cursos = $cursos
+            ->merge(collect(['Eletrotécnica', 'Mecânica', 'TI', 'Seg. Trabalho', 'Administração', 'Logística', 'Outro']))
+            ->unique()
+            ->sort()
+            ->values();
+
+
+
         return view('livros.create', compact('cursos'));
     }
 

@@ -10,7 +10,8 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Barlow', sans-serif;
-            background: #F0F0F0;
+            background: #0b0b0b;
+            color: #E6E6E6;
             min-height: 100vh;
             display: flex; align-items: center; justify-content: center;
         }
@@ -33,7 +34,9 @@
         }
         .left .tagline { font-size: 13px; color: rgba(255,255,255,0.75); margin-top: 8px; }
         .right {
-            background: white; flex: 1;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            flex: 1;
             padding: 40px;
             display: flex; flex-direction: column; justify-content: center;
         }
@@ -48,12 +51,15 @@
         .form-group { margin-bottom: 14px; }
         .form-control {
             width: 100%; padding: 11px 14px;
-            border: 1.5px solid #ddd; border-radius: 8px;
+            border: 1.5px solid rgba(255,255,255,0.12);
+            background: rgba(255,255,255,0.03);
+            border-radius: 8px;
             font-size: 14px; font-family: 'Barlow', sans-serif;
+            color: #E6E6E6;
             transition: border .15s;
         }
         .form-control::placeholder { color: #bbb; }
-        .form-control:focus { outline: none; border-color: #CB102E; }
+        .form-control:focus { outline: none; border-color: #CB102E; background: rgba(255,255,255,0.04); }
         .form-control.is-invalid { border-color: #CB102E; }
         .error-msg { color: #CB102E; font-size: 12px; margin-top: 4px; }
         .pass-strength {
@@ -69,7 +75,7 @@
             cursor: pointer; transition: background .15s; margin-top: 8px;
         }
         .btn-cad:hover { background: #8B0000; }
-        .footer-link { text-align: center; margin-top: 18px; font-size: 13px; color: #888; }
+        .footer-link { text-align: center; margin-top: 18px; font-size: 13px; color: #A3A3A3; }
         .footer-link a { color: #CB102E; font-weight: 600; text-decoration: none; }
         @media (max-width: 600px) {
             .split { flex-direction: column; margin: 16px; }
