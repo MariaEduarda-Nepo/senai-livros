@@ -50,7 +50,7 @@
         @foreach($topCursos as $item)
         <div class="bar-wrap">
             <div class="bar-label">
-                <span style="font-weight:600;color:#333;">{{ $item->curso }}</span>
+                <span style="font-weight:600;color:var(--white);">{{ $item->curso }}</span>
                 <span style="color:#CB102E;font-weight:700;">{{ $item->total }}</span>
             </div>
             <div class="bar-track">
@@ -64,13 +64,13 @@
     <div class="card">
         <div class="card-title">🔄 Últimas Movimentações</div>
         @if($ultimasMovimentacoes->isEmpty())
-            <p style="color:#888;font-size:14px;">Nenhuma movimentação registrada.</p>
+            <p style="color:var(--white);font-size:14px;">Nenhuma movimentação registrada.</p>
         @else
             @foreach($ultimasMovimentacoes as $mov)
             <div style="display:flex;justify-content:space-between;align-items:center;
                         padding:10px 0;border-bottom:1px solid #f5f5f5;">
                 <div>
-                    <div style="font-size:13px;font-weight:600;color:#1a1a1a;">
+<div style="font-size:13px;font-weight:600;color:var(--white);">
                         {{ Str::limit($mov->livro->titulo, 30) }}
                     </div>
                     <div style="font-size:11px;color:#aaa;">

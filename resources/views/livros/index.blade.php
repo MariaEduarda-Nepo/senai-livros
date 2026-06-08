@@ -36,7 +36,7 @@
 
     {{-- Tabela --}}
     @if($livros->isEmpty())
-        <div style="text-align:center;padding:48px;color:#888;">
+        <div style="text-align:center;padding:48px;color:var(--white);">
             <div style="font-size:48px;margin-bottom:12px;">—</div>
             <p>Nenhum livro encontrado.</p>
         </div>
@@ -75,8 +75,8 @@
                             <span class="badge badge-gray">{{ $livro->curso }}</span>
                         </td>
 
-                        <td style="color:#666;">{{ $livro->edicao }} {{ $livro->ano ? '· '.$livro->ano : '' }}</td>
-                        <td style="color:#666;font-size:13px;">{{ $livro->localizacao ?? '—' }}</td>
+                        <td style="color:var(--white);">{{ $livro->edicao }} {{ $livro->ano ? '· '.$livro->ano : '' }}</td>
+                        <td style="color:var(--white);font-size:13px;">{{ $livro->localizacao ?? '—' }}</td>
 
                         <td style="text-align:center;">
                             @if($livro->estoqueEstaAbaixo())
@@ -94,8 +94,8 @@
             </tbody>
         </table>
 
-        <div style="margin-top:20px;">{{ $livros->links() }}</div>
     @endif
 </div>
 @endsection
+
 

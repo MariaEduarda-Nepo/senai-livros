@@ -16,7 +16,7 @@
             <div style="display:flex;gap:20px;align-items:flex-start;margin-bottom:24px;">
                 <div style="width:60px;height:90px;border-radius:6px;background:{{ $livro->cor ?? '#CB102E' }};
                             flex-shrink:0;display:flex;align-items:center;justify-content:center;
-                            font-size:28px;box-shadow:4px 4px 12px rgba(0,0,0,0.15);">
+                            font-size:28px;box-shadow:4px 4px 12px rgb(247, 247, 247);">
                     @if($livro->imagem)
                         <img src="{{ asset('storage/' . $livro->imagem) }}" style="height:60px;border-radius:6px;">
                     @else
@@ -25,10 +25,11 @@
                 </div>
                 <div>
 
-                    <h2 style="font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:900;
-                               color:#1a1a1a;margin-bottom:6px;">{{ $livro->titulo }}</h2>
+                    <h2 style="font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:900;color:var(--white);margin-bottom:6px;">{{ $livro->titulo }}</h2>
                     @if($livro->autor)
-                        <div style="font-size:13px;color:#888;">{{ $livro->autor }} · {{ $livro->editora }}</div>
+
+
+                        <div style="font-size:13px;color:var(--white);">{{ $livro->autor }} · {{ $livro->editora }}</div>
                     @endif
                 </div>
             </div>
@@ -43,8 +44,8 @@
                 ] as [$label, $val])
                 @if($val)
                 <tr>
-                    <td style="padding:9px 0;color:#888;font-weight:600;width:120px;border-bottom:1px solid #f0f0f0;">{{ $label }}</td>
-                    <td style="padding:9px 0;color:#333;border-bottom:1px solid #f0f0f0;">{{ $val }}</td>
+                    <td style="padding:9px 0;color:var(--white);font-weight:600;width:120px;border-bottom:1px solid #f0f0f0;">{{ $label }}</td>
+                    <td style="padding:9px 0;color:var(--white);border-bottom:1px solid #f0f0f0;">{{ $val }}</td>
                 </tr>
                 @endif
                 @endforeach
@@ -57,7 +58,7 @@
                 </div>
                 <div style="font-size:13px;opacity:.85;margin-top:4px;">unidades em estoque</div>
                 @if($livro->estoqueEstaAbaixo())
-                    <div style="margin-top:8px;font-size:12px;background:rgba(255,255,255,.2);
+                    <div style="margin-top:8px;font-size:12px;background:rgb(250, 248, 248);
                                 border-radius:6px;padding:4px 10px;display:inline-block;">
                         Atenção: estoque abaixo do mínimo ({{ $livro->estoque_minimo }})
                     </div>
@@ -110,23 +111,23 @@
         <div class="card">
                 <div class="card-title">Últimas Movimentações</div>
             @if($movimentacoes->isEmpty())
-                <p style="color:#888;font-size:14px;">Nenhuma movimentação registrada.</p>
+                <p style="color:var(--white);font-size:14px;">Nenhuma movimentação registrada.</p>
             @else
                 @foreach($movimentacoes as $mov)
                 <div style="display:flex;align-items:center;justify-content:space-between;
                             padding:10px 0;border-bottom:1px solid #f0f0f0;">
                     <div>
-                        <div style="font-size:13px;font-weight:600;color:#333;">
+                        <div style="font-size:13px;font-weight:600;color:var(--white);">
                             {{ $mov->tipo === 'entrada' ? 'Entrada' : 'Saída' }}
                             · <span style="color:{{ $mov->tipo === 'entrada' ? '#2E7D32' : '#CB102E' }}">
                                 {{ $mov->quantidade }} un.
                             </span>
                         </div>
-                        <div style="font-size:11px;color:#aaa;">
+<div style="font-size:11px;color:var(--white);">
                             {{ $mov->user->name }} · {{ $mov->created_at->format('d/m/Y H:i') }}
                         </div>
                         @if($mov->observacao)
-                            <div style="font-size:11px;color:#888;">{{ $mov->observacao }}</div>
+                            <div style="font-size:11px;color:var(--white);">{{ $mov->observacao }}</div>
                         @endif
                     </div>
                 </div>

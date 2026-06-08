@@ -48,10 +48,10 @@
             letter-spacing: 3px; margin-bottom: 32px;
         }
         .form-group { width: 100%; margin-bottom: 18px; }
-        .form-label { display: block; font-size: 13px; font-weight: 600; color: #A3A3A3; margin-bottom: 6px; }
+        .form-label { display: block; font-size: 13px; font-weight: 600; color: #ffffff; margin-bottom: 6px; }
         .form-control {
             width: 100%; padding: 12px 14px; border-radius: 8px;
-            border: 1.5px solid rgba(255,255,255,0.12);
+            border: 1.5px solid rgba(253, 252, 252, 0.12);
             background: rgba(255,255,255,0.03);
             font-family: 'Barlow', sans-serif;
             font-size: 14px; color: #E6E6E6; transition: border .15s;

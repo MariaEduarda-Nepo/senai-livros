@@ -57,7 +57,7 @@
             <div class="form-group">
                 <label class="form-label">Curso *</label>
                 <div style="display:flex;gap:12px;align-items:center;">
-                    <select name="curso" class="form-control {{ $errors->has('curso') ? 'is-invalid' : '' }}" style="flex:1;">
+<select name="curso" class="form-control {{ $errors->has('curso') ? 'is-invalid' : '' }}" style="flex:1;background:#FFFFFF;color:#000000;border-color:rgba(0,0,0,0.15);">
                         <option value="">Selecione o curso...</option>
                         @foreach($cursos as $c)
                             <option value="{{ $c }}" {{ old('curso') == $c ? 'selected' : '' }}>{{ $c }}</option>
